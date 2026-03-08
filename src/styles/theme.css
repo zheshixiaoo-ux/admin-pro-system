@@ -1,0 +1,114 @@
+:root {
+  --bg-color: #f5f7fa;
+  --card-bg: #ffffff;
+  --header-bg: #ffffff;
+  --text-color: #1f1f1f;
+  --border-color: #e5e7eb;
+}
+
+:root[data-theme="dark"] {
+  --bg-color: #141414;
+  --card-bg: #1f1f1f;
+  --header-bg: #1f1f1f;
+  --text-color: #f5f5f5;
+  --border-color: #303030;
+}
+
+html,
+body,
+#root {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+body {
+  margin: 0;
+}
+
+.app-theme {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.app-theme .ant-layout {
+  background: var(--bg-color);
+}
+
+.app-theme .ant-layout-header {
+  background: var(--header-bg) !important;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-theme .ant-layout-content {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.app-theme .ant-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.app-theme .ant-card-head {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-theme .ant-card-body {
+  color: var(--text-color);
+}
+
+.app-theme .ant-table {
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.app-theme .ant-table-wrapper .ant-table-thead > tr > th {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-theme .ant-table-wrapper .ant-table-tbody > tr > td {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.app-theme .ant-form-item-label > label,
+.app-theme .ant-breadcrumb,
+.app-theme .ant-breadcrumb-link,
+.app-theme .ant-statistic,
+.app-theme .ant-statistic-content,
+.app-theme .ant-typography,
+.app-theme .ant-input,
+.app-theme .ant-select,
+.app-theme .ant-select-selector {
+  color: var(--text-color);
+}
+
+.app-theme .ant-input,
+.app-theme .ant-input-password,
+.app-theme .ant-input-affix-wrapper,
+.app-theme .ant-select-selector,
+.app-theme .ant-picker,
+.app-theme .ant-btn-default {
+  background: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+.app-theme .ant-modal-content,
+.app-theme .ant-modal-header,
+.app-theme .ant-drawer-content,
+.app-theme .ant-drawer-header {
+  background: var(--card-bg) !important;
+  color: var(--text-color) !important;
+}
+
+.app-theme .ant-switch {
+  background: #999;
+}
