@@ -3,6 +3,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { useAuth } from "@/store/useAuth";
 
 import AppLayout from "@/layouts/AppLayout";
+
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
 import Statistics from "@/pages/statistics";
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
           </RequireMenu>
         ),
       },
+
       {
         path: "statistics",
         element: (
@@ -64,6 +66,7 @@ export const router = createBrowserRouter([
           </RequireMenu>
         ),
       },
+
       {
         path: "users",
         element: (
@@ -72,6 +75,7 @@ export const router = createBrowserRouter([
           </RequireMenu>
         ),
       },
+
       {
         path: "roles",
         element: (
@@ -80,6 +84,7 @@ export const router = createBrowserRouter([
           </RequireMenu>
         ),
       },
+
       {
         path: "logs",
         element: (
@@ -88,6 +93,7 @@ export const router = createBrowserRouter([
           </RequireMenu>
         ),
       },
+
       {
         path: "files",
         element: (
@@ -96,6 +102,7 @@ export const router = createBrowserRouter([
           </RequireMenu>
         ),
       },
+
       {
         path: "settings",
         element: (
