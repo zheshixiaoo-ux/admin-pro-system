@@ -1,23 +1,24 @@
+import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { useAuth } from "@/store/useAuth";
 
 import AppLayout from "@/layouts/AppLayout";
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
+import Statistics from "@/pages/statistics";
 import Users from "@/pages/users";
 import Roles from "@/pages/roles";
 import Logs from "@/pages/logs";
 import Files from "@/pages/files";
 import Settings from "@/pages/settings";
-import Statistics from "@/pages/statistics";
 
 import Page403 from "@/pages/exception/403";
 import Page404 from "@/pages/exception/404";
 import Page500 from "@/pages/exception/500";
 
-function RequireAuth({ children }: { children: React.ReactNode }) {
+function RequireAuth({ children }: { children: ReactNode }) {
   const token = useAuth.getState().token;
-  return token ? children : <Navigate to="/login" replace />;
+  return token ? <>{children}</> : <Navigate to="/login" replace />;
 }
 
 function RequireMenu({
@@ -25,10 +26,10 @@ function RequireMenu({
   children,
 }: {
   menuKey: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const menus = useAuth.getState().menus;
-  return menus.includes(menuKey) ? children : <Navigate to="/403" replace />;
+  return menus.includes(menuKey) ? <>{children}</> : <Navigate to="/403" replace />;
 }
 
 export const router = createBrowserRouter([
@@ -93,16 +94,16 @@ export const router = createBrowserRouter([
           <RequireMenu menuKey="files">
             <Files />
           </RequireMenu>
-       ),
-     },
-     {
+        ),
+      },
+      {
         path: "settings",
         element: (
           <RequireMenu menuKey="settings">
             <Settings />
           </RequireMenu>
-  ),
-},
+        ),
+      },
 
       { path: "*", element: <Page404 /> },
     ],

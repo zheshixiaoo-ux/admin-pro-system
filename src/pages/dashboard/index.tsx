@@ -24,7 +24,6 @@ export default function Dashboard() {
 
   useEffect(() => {
     fetchData(range);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [range]);
 
   const dates = useMemo(() => points.map((p) => p.date), [points]);
@@ -32,7 +31,7 @@ export default function Dashboard() {
   const uvSeries = useMemo(() => points.map((p) => p.uv), [points]);
   const orderSeries = useMemo(() => points.map((p) => p.orders), [points]);
 
-  const lineOption = useMemo(
+  const lineOption: any = useMemo(
     () => ({
       tooltip: { trigger: "axis" },
       legend: { data: ["PV", "UV"] },
@@ -41,13 +40,13 @@ export default function Dashboard() {
       yAxis: { type: "value" },
       series: [
         { name: "PV", type: "line", smooth: true, data: pvSeries },
-        { name: "UV", type: "line", smooth: true, data: uvSeries }
+        { name: "UV", type: "line", smooth: true, data: uvSeries },
       ],
     }),
     [dates, pvSeries, uvSeries]
   );
 
-  const barOption = useMemo(
+  const barOption: any = useMemo(
     () => ({
       tooltip: { trigger: "axis" },
       legend: { data: ["Orders"] },
